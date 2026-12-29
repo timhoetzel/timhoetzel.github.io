@@ -14,7 +14,7 @@
 body{background:var(--stein);color:var(--tinte);font:450 1.125rem/1.55 Familjen,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration-color:var(--seil);text-decoration-thickness:3px;text-underline-offset:.3em}
 /* Tippfläche der Links größer als die Schrift, ohne das Layout zu verschieben */
-p a:not(.interesse){padding-block:.7rem}
+:is(p,dt) a:not(.interesse){padding-block:.7rem}
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:3px solid var(--tinte);outline-offset:4px}
 canvas{position:fixed!important;inset:0;z-index:0}
@@ -92,6 +92,8 @@ h3{font-size:1.3rem;font-weight:700;line-height:1.2;margin-top:2.6rem}
 .wand .verlauf li:not(:last-child){padding-bottom:1.1rem}
 .projekte{grid-template-columns:12rem 1fr;gap:1.5rem 1.6rem;margin-top:1.2rem}
 .projekte dt{line-height:1.4}
+/* Projektnamen führen zum Repository, sind aber absichtlich erst beim Überfahren als Link erkennbar */
+.projekte dt a{text-decoration:none}
 .projekte dd p+p{margin-top:.35rem}
 .technik{font-size:.98rem;color:#4a545b}
 @media(max-width:760px){
@@ -156,10 +158,10 @@ html.gelandet h1{font-size:clamp(3.4rem,8.2vw,7.6rem)}
   <h3>Eigene Projekte</h3>
   <dl class="projekte">
    <dt>Homeserver</dt><dd><p>Ein alter Mini-PC läuft bei mir als Server im Dauerbetrieb, mit gehärteten Containern, verschlüsselten Verbindungen und automatischen Updates.</p><p class="technik">Debian, Docker Compose, nginx, TLS</p></dd>
-   <dt>Sticker-App</dt><dd><p>Freunde laden Bilder hoch, ich gebe sie frei, mein Laserdrucker macht Sticker daraus. Mit Einladungen, Bild-Editor und 27 automatischen Tests.</p><p class="technik">Python, Flask, SQLite, CUPS</p></dd>
+   <dt><a href="https://github.com/timhoetzel/tyn-sticker-printing">Sticker-App</a></dt><dd><p>Freunde laden Bilder hoch, ich gebe sie frei, mein Laserdrucker macht Sticker daraus. Mit Einladungen, Bild-Editor und 27 automatischen Tests.</p><p class="technik">Python, Flask, SQLite, CUPS</p></dd>
    <dt>Tablet als Gästebuch</dt><dd><p>Ein ausgemustertes Tablet zeigt jetzt Uhrzeit, Wetter und die nächsten Abfahrten. Gäste malen darauf ein Bild, und die Sticker-App druckt es.</p><p class="technik">JavaScript, Flask, Android im Kioskmodus</p></dd>
    <dt>Kubernetes mit GitOps</dt><dd><p>Terraform setzt einen Cluster auf und installiert Argo CD. Danach landet jede Änderung im Git automatisch im Cluster.</p><p class="technik">Kubernetes, Minikube, Terraform, Argo CD, Helm</p></dd>
-   <dt>Kleiderschrank-App</dt><dd><p>Gerade in Arbeit: Kleidung fotografieren und Outfits zusammenstellen, alles bleibt auf dem Handy. Grundlage ist das Open-Source-Projekt Vestiq. Von mir kommen das neue Design, die deutsche Fassung und die Bildverkleinerung.</p><p class="technik">Kotlin, Jetpack Compose, Android</p></dd>
+   <dt><a href="https://github.com/timhoetzel/aktivitaeten-berlin">Umme Ecke</a></dt><dd><p>Gerade in Arbeit: eine Android-App für Berlin. Ein Pfeil führt zu Fuß zum nächsten Späti, zur nächsten Bar oder zum nächsten Essen, und nur dorthin, wo gerade offen ist. Der genaue Standort bleibt auf dem Handy.</p><p class="technik">Kotlin, Jetpack Compose, MapLibre, OpenStreetMap</p></dd>
    <dt>Lokale KI-Plattform</dt><dd><p>Sprachmodelle auf dem eigenen Rechner statt in der Cloud, bedient über eine Oberfläche im Browser.</p><p class="technik">Ollama, Open WebUI, Docker, Ubuntu</p></dd>
   </dl>
   <h3>Aus dem Studium</h3>
