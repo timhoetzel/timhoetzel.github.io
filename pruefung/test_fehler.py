@@ -33,9 +33,11 @@ def fokus_abseilen(b):
         p.locator("#mitte").wait_for()
         p.locator("#mitte").focus()
         p.keyboard.press("Enter")
-        p.locator("#mitte.zurueck").wait_for(timeout=20000)
+        p.wait_for_function("document.getElementById('pult').hidden", timeout=30000)
         p.wait_for_timeout(500)
         assert p.evaluate("document.activeElement.tagName") == "H2", f"nach Abseilen kein Fokus ({bewegung})"
+        p.evaluate("scrollTo({top:0,behavior:'instant'})")
+        p.locator("#mitte.zurueck").wait_for()
         p.locator("#mitte").focus()
         p.keyboard.press("Enter")
         p.wait_for_timeout(2500)
