@@ -13,6 +13,9 @@ html{background:var(--grund);color-scheme:dark}
 body{color:var(--hell);font:450 1.0625rem/1.5 Tektur,sans-serif;overflow-x:hidden}
 a{color:inherit;text-underline-offset:.25em;text-decoration-color:var(--rot);text-decoration-thickness:2px}
 :focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+/* Tippfläche der Links größer als die Schrift, ohne das Layout zu verschieben */
+p a:not(.knopf){padding-block:.6rem}
+header a{padding-block:.7rem;margin-block:-.7rem}
 header{position:relative;z-index:3;display:flex;justify-content:space-between;padding:1.2rem clamp(1rem,3vw,2.75rem)}
 .bau{position:relative;min-height:calc(100vh - 4rem);min-height:calc(100svh - 4rem);display:grid;grid-template-columns:clamp(290px,25vw,23rem) 1fr;align-items:end;padding:0 clamp(1rem,3vw,2.75rem) 2.2rem}
 #buehne{position:absolute;inset:-4rem 0 0 min(27%,25rem);z-index:1;touch-action:pan-y;cursor:grab;outline-offset:-6px}

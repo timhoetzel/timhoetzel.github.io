@@ -12,6 +12,8 @@
 *{box-sizing:border-box;margin:0}
 body{background:var(--stein);color:var(--tinte);font:450 1.125rem/1.55 Familjen,sans-serif;overflow-x:hidden}
 a{color:inherit;text-decoration-color:var(--seil);text-decoration-thickness:3px;text-underline-offset:.3em}
+/* Tippfläche der Links größer als die Schrift, ohne das Layout zu verschieben */
+p a:not(.interesse){padding-block:.7rem}
 a:hover{text-decoration-color:currentColor}
 :focus-visible{outline:3px solid var(--tinte);outline-offset:4px}
 canvas{position:fixed!important;inset:0;z-index:0}
