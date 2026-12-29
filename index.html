@@ -410,7 +410,7 @@ addEventListener('keydown',e=>{
   e.preventDefault(); const v=zielGriff||k.glied[aktiv]; let best=null,b=1e9;
   for(const q of kandidaten(k.glied[aktiv])){ const dx=q.x-v.x,dy=q.y-v.y,vor=dx*r[0]+dy*r[1],quer=Math.abs(dx*r[1])+Math.abs(dy*r[0]); if(q===v||vor<=1||quer>vor*2.2) continue; const w=vor+quer*1.5; if(w<b){b=w;best=q;} }
   if(best) zielGriff=best; wach();
- } else if((e.key==='Enter'||e.key===' ')&&!document.activeElement.closest('a,#modus,#weiter,#lesen')){ e.preventDefault(); if(!e.repeat) greifen(aktiv,zielGriff); }
+ } else if((e.key==='Enter'||e.key===' ')&&!document.activeElement.closest('a,#modus,#weiter,#lesen,#glieder button[aria-pressed=false]')){ e.preventDefault(); if(!e.repeat) greifen(aktiv,zielGriff); }
 });
 knoepfe.forEach((b,i)=>b.onclick=()=>waehlen(i));
 function knopf(t){ const b=document.getElementById('weiter'); if(b.textContent!==t) b.textContent=t; }
