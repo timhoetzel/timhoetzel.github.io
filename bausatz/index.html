@@ -155,6 +155,7 @@ const teile = [
  {id:'FluegelL',name:'Linker Schildflügel',weg:[2,0,-.8],t:'Beide Flügel öffnen sich, sobald alles sitzt.'},
  {id:'Gewehr',name:'Gewehr',weg:[-1.2,-.6,1.6],t:'Kommt in die rechte Hand. Schwarzer Körper, silberne Leitbleche.'}
 ];
+const benennen = () => teile.forEach((t,i)=>t.knopf.setAttribute('aria-label',`Teil ${i+1}: ${t.name}${t.da?', gebaut':''}`));
 const anfang = '<h2>Bau ihn zusammen.</h2><p>13 Teile stecken noch im Gussrahmen. Brich sie im Bild heraus oder nimm den Knopf.</p>';
 const drehen = 'Dreh ihn mit Maus, Finger oder Pfeiltasten.';
 
@@ -170,18 +171,18 @@ function bauen(t){
  $('info').innerHTML=`<h2>${t.name}</h2><p>${t.t}</p>${alle&&neu?`<p>Fertig. ${drehen}</p>`:''}`;
  teile.forEach(x=>{x.knopf.className=x===t?'aktiv':x.da?'da':''; x===t?x.knopf.setAttribute('aria-current','true'):x.knopf.removeAttribute('aria-current');});
  $('weiter').textContent='Nächstes Teil'; knoepfe(alle);
- if(neu) szene3d?.stecken(t,alle);
+ benennen(); if(neu) szene3d?.stecken(t,alle);
 }
 $('allesknopf').onclick=()=>{
  const rest=teile.filter(t=>!t.da);
  rest.forEach((t,i)=>{t.da=true;szene3d?.stecken(t,i===rest.length-1,i*170)});
  teile.forEach(t=>{t.knopf.className='da';t.knopf.removeAttribute('aria-current')});
- $('info').innerHTML=`<h2>Fertig gebaut.</h2><p>${drehen}</p>`; knoepfe(true); $('zurueck').focus();
+ $('info').innerHTML=`<h2>Fertig gebaut.</h2><p>${drehen}</p>`; benennen(); knoepfe(true); $('zurueck').focus();
 };
 $('weiter').onclick=()=>{bauen(teile.find(t=>!t.da)); if($('weiter').hidden) $('zurueck').focus();};
 $('zurueck').onclick=()=>{
  teile.forEach(t=>{t.da=false;t.knopf.className='';t.knopf.removeAttribute('aria-current')});
- $('info').innerHTML=anfang; $('weiter').textContent='Erstes Teil'; knoepfe(false); szene3d?.zurueck(); $('weiter').focus();
+ $('info').innerHTML=anfang; $('weiter').textContent='Erstes Teil'; benennen(); knoepfe(false); szene3d?.zurueck(); $('weiter').focus();
 };
 $('info').innerHTML=anfang;
 
