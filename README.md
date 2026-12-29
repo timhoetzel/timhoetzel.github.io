@@ -26,3 +26,9 @@
 [Kletterroute](https://teyen616.github.io/) | [Bausatz](https://teyen616.github.io/bausatz/) | [Stickerbogen](https://teyen616.github.io/sticker/)
 
 Kein Framework, kein Build-Schritt: `index.html` im Browser öffnen reicht.
+
+## Woran ich gerade arbeite
+
+**[Umme Ecke](https://teyen616.github.io/aktivitaeten-berlin/), eine Android-App für Berlin:** Ein Pfeil führt dich zu Fuß zum nächsten Späti, zur nächsten Bar oder zum nächsten Essen. [Im Browser ausprobieren](https://teyen616.github.io/aktivitaeten-berlin/demo/) | [Code](https://github.com/TEYEN616/aktivitaeten-berlin)
+
+**Homeserver:** Meinen alten Mini-PC habe ich zu einem Server umgebaut, mit Debian, Docker Compose und nginx. Mit ihm ist ein ausgemustertes Tablet verbunden. Es zeigt Uhrzeit, Wetter und die nächsten Bahnabfahrten und aktualisiert sich über den Server.
