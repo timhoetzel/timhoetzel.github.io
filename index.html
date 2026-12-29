@@ -443,7 +443,7 @@ function abseilen(){
  for(let i=N-2;i>=0;i--) halte.push({y:rastY(i),kam:oberkante[i]});
  halte.push({y:bodenText-80*m,kam:haltText}); modus='seil'; k.steht=k.oben=false; k.kraft=1; k.vx=k.vn=0; k.glied.forEach(g=>{g.griff=null;g.rx=g.ry=undefined;});
  fahrt={t:0,halte,n:halte.length-1,hoch:0,kam:scrollY,soll:scrollY,ende:k.x,ve:0};
- knopf('Direkt zum Text'); leiste(); wach();
+ const tasten=document.activeElement.id==='mitte'; knopf('Direkt zum Text'); leiste(); if(tasten) document.getElementById('weiter').focus({preventScroll:true}); wach();
 }
 function koerperSeil(){
  const f=fahrt; if(Math.abs(scrollY-f.soll)>4){ abbrechen(); return true; } // jemand scrollt selbst
@@ -485,16 +485,16 @@ function landen(springen){
  Object.assign(k,{x:routeX(gipfelY()),y:bodenText-80*m,steht:true,oben:false,kraft:1,neigung:0,vn:0,vx:0,blick:0});
  k.glied.forEach(g=>{ g.griff=null; g.vx=g.vy=0; g.x=k.x+g.sx*(g.sy<0?22:12)*m; g.y=k.y+(g.sy<0?28:80)*m; });
  if(springen) scrollTo({top:haltText-versatz(),behavior:'instant'});
- const fokus=document.activeElement.id==='weiter'; leiste();
+ const fokus=['weiter','mitte'].includes(document.activeElement.id); leiste();
  if(fokus){ const h=wand.children[1].querySelector('h2'); h.tabIndex=-1; h.focus({preventScroll:true}); }
  history.replaceState(null,'','#text'); wach();
 }
 // Zurück an die Wand: Bild ganz nach oben, die Figur steigt von unten ein und klettert bis zur ersten Station
 function hinauf(){
- const los=performance.now(); rueckweg=true; mitte(); scrollTo({top:0,behavior:ruhig.matches?'instant':'smooth'});
+ const los=performance.now(), tasten=document.activeElement.id==='mitte'; rueckweg=true; mitte(); scrollTo({top:0,behavior:ruhig.matches?'instant':'smooth'});
  (function warte(){
   if(scrollY>1&&performance.now()-los<900){ requestAnimationFrame(warte); return; }
-  rueckweg=false; modus='auto'; klasse(true,false); windowResized(); scrollTo({top:ende(),behavior:'instant'}); aufbauen(); leiste(); beschriften();
+  rueckweg=false; modus='auto'; klasse(true,false); windowResized(); scrollTo({top:ende(),behavior:'instant'}); aufbauen(); leiste(); beschriften(); if(tasten) document.getElementById('weiter').focus({preventScroll:true});
   if(!ruhig.matches){ k.y+=S*.35; k.glied.forEach(g=>g.y+=S*.35); }
   history.replaceState(null,'',location.pathname); wach();
   scrollTo({top:oberkante[1],behavior:ruhig.matches?'instant':'smooth'});
