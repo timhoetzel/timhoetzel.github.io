@@ -6,7 +6,7 @@
 
 **Mein Lebenslauf als Kletterroute, 3D-Bausatz und Stickerbogen.**
 
-<a href="https://teyen616.github.io/"><img alt="Webseite öffnen" src="https://img.shields.io/badge/Webseite_öffnen-f0a500?style=for-the-badge" height="40"></a>
+<a href="https://timhoetzel.github.io/"><img alt="Webseite öffnen" src="https://img.shields.io/badge/Webseite_öffnen-f0a500?style=for-the-badge" height="40"></a>
 
 <br>
 
@@ -23,12 +23,12 @@
 
 **Mein Gedanke:** Einen Lebenslauf liest man einmal. Durch meinen kann man klettern.
 
-[Kletterroute](https://teyen616.github.io/) | [Bausatz](https://teyen616.github.io/bausatz/) | [Stickerbogen](https://teyen616.github.io/sticker/)
+[Kletterroute](https://timhoetzel.github.io/) | [Bausatz](https://timhoetzel.github.io/bausatz/) | [Stickerbogen](https://timhoetzel.github.io/sticker/)
 
 Kein Framework, kein Build-Schritt: `index.html` im Browser öffnen reicht.
 
 ## Woran ich gerade arbeite
 
-**[Umme Ecke](https://teyen616.github.io/aktivitaeten-berlin/), eine Android-App für Berlin:** Ein Pfeil führt dich zu Fuß zum nächsten Späti, zur nächsten Bar oder zum nächsten Essen. [Im Browser ausprobieren](https://teyen616.github.io/aktivitaeten-berlin/demo/) | [Code](https://github.com/TEYEN616/aktivitaeten-berlin)
+**[Umme Ecke](https://timhoetzel.github.io/aktivitaeten-berlin/), eine Android-App für Berlin:** Ein Pfeil führt dich zu Fuß zum nächsten Späti, zur nächsten Bar oder zum nächsten Essen. [Im Browser ausprobieren](https://timhoetzel.github.io/aktivitaeten-berlin/demo/) | [Code](https://github.com/timhoetzel/aktivitaeten-berlin)
 
 **Homeserver:** Meinen alten Mini-PC habe ich zu einem Server umgebaut, mit Debian, Docker Compose und nginx. Mit ihm ist ein ausgemustertes Tablet verbunden. Es zeigt Uhrzeit, Wetter und die nächsten Bahnabfahrten und aktualisiert sich über den Server.
